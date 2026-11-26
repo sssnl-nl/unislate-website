@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 120 32" fill="none">
+  <g fill="#ffffff">
+    <path d="M6.346 5.5H1.5v14.846h4.846zm16.154 0h-4.846v4.846H22.5zM6.346 21.654H1.5V26.5h4.846zm16.154 0h-4.846V26.5H22.5zM14.423 5.5H9.577v4.846h4.846z"/>
+    <path d="M6.346 13.577H1.5v4.846h4.846zm8.077 0H9.577v12.846h4.846zm8.077 0h-4.846v4.846H22.5z"/>
+  </g>
+  <text x="32" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-weight="600" font-size="18.5" letter-spacing="-0.03em" fill="#ffffff">Unislate</text>
+</svg>

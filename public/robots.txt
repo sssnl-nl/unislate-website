@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Block source files and scripts directory from crawlers
+Disallow: /scripts/
+Disallow: /node_modules/
+
+# Allow all public pages
+Allow: /index.html
+Allow: /about.html
+Allow: /contact.html
+Allow: /hrms.html
+Allow: /forms.html
+Allow: /scanduro.html
+Allow: /esyned.html
+Allow: /blogs/
+Disallow: /lagnora
+
+Sitemap: https://www.unislate.com/sitemap.xml

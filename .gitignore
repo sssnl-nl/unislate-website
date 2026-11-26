@@ -1,0 +1,38 @@
+# =============================================
+# Unislate Website — .gitignore
+# =============================================
+
+# Environment variables — NEVER commit secrets
+.env
+.env.*
+.env.local
+.env.production
+.env.staging
+
+# Build output — deploy dist/ only, never commit it
+dist/
+
+# Node dependencies
+node_modules/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor artifacts
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Vite cache
+.vite/
+
+# Local test & scratch artifacts
+.playwright-mcp/
+.tempmediaStorage/
+scratch/

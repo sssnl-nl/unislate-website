@@ -1,0 +1,18 @@
+{
+  "name": "unislate-website",
+  "version": "1.0.0",
+  "description": "Unislate - AI SaaS Platform for Finance Analytics & Automation",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:blogs": "node scripts/build-blog-pages.js && node scripts/generate-product-pages.js && cp blogs/index.html blogs.html && cp hrms.html hrms/index.html",
+    "build": "npm run build:blogs && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "libphonenumber-js": "^1.13.15"
+  }
+}
