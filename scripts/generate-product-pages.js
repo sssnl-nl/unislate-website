@@ -849,6 +849,10 @@ products.forEach(p => {
     '<meta property="og:site_name" content="Unislate">',
     `<meta property="og:site_name" content="${p.seo.siteName || 'Unislate'}">`
   );
+  content = content.replace(
+    '<meta property="og:image" content="https://www.unislate.com/assets/hrms.png">',
+    `<meta property="og:image" content="https://www.unislate.com/assets/${p.id}.png">`
+  );
 
   // Replace Twitter Card
   content = content.replace(
@@ -858,6 +862,10 @@ products.forEach(p => {
   content = content.replace(
     '<meta name="twitter:description" content="One cloud platform for hiring, attendance, leave, payroll, projects and finance, with a secure workspace for every company.">',
     `<meta name="twitter:description" content="${p.seo.ogDescription}">`
+  );
+  content = content.replace(
+    '<meta name="twitter:image" content="https://www.unislate.com/assets/hrms.png">',
+    `<meta name="twitter:image" content="https://www.unislate.com/assets/${p.id}.png">`
   );
 
   // Replace JSON-LD blocks

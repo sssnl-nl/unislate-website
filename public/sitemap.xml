@@ -65,4 +65,48 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Blog Articles -->
+  <url>
+    <loc>https://www.unislate.com/blogs/how-to-design-scalable-multi-step-workflows-across-your-organization/</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unislate.com/blogs/complex-workflows-need-structure-to-remain-fast/</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unislate.com/blogs/connected-processes-become-difficult-without-clear-systems/</loc>
+    <lastmod>2026-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unislate.com/blogs/smart-automation-keeps-every-process-simple-and-scalable/</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unislate.com/blogs/growing-teams-need-workflows-built-for-flexibility/</loc>
+    <lastmod>2026-09-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unislate.com/blogs/better-systems-reduce-delays-across-daily-operations/</loc>
+    <lastmod>2026-09-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.unislate.com/blogs/unified-workflows-help-teams-move-faster-together/</loc>
+    <lastmod>2026-09-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>

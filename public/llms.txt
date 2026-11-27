@@ -1,0 +1,18 @@
+# Unislate
+
+> Unislate brings together products for workforce management, online forms, QR codes, and PDF signing — built, hosted, and maintained by SAGOUS B.V.
+
+## Products
+
+- [Unislate HRMS](https://www.unislate.com/hrms): Cloud HRMS uniting hiring, attendance, leave, payroll, projects, and expense claims in one secure workspace.
+- [Esyned](https://www.unislate.com/esyned): Online PDF editing, translation, and electronic signatures with Frankfurt-hosted signing storage and no signer account required.
+- [Forms by SAGOUS](https://forms.unislate.com/): Online form builder for creating, sharing, and organizing form responses in one view.
+- [Scanduro](https://scanduro.com/): Dynamic QR codes, short links, pre-press verification, and cookie-free scan analytics, EU-hosted by design.
+
+## Company & Resources
+
+- [Home](https://www.unislate.com/): Overview of Unislate products, capabilities, and FAQs.
+- [About](https://www.unislate.com/about): About Unislate and SAGOUS B.V., mission, values, and team.
+- [Contact](https://www.unislate.com/contact): Book a custom demo or reach out to the Unislate team.
+- [Blog](https://www.unislate.com/blogs): Guides, product updates, and workflow insights.
+- [Sitemap](https://www.unislate.com/sitemap.xml): Full XML sitemap of public pages.

@@ -43,6 +43,11 @@ function renderArticleHTML(post) {
   const relatedPosts = getRelatedPosts(post.slug, 3);
   const relatedPostsHtml = relatedPosts.map(renderCard).join('');
 
+  const canonicalUrl = `https://www.unislate.com/blogs/${post.slug}/`;
+  const absoluteImageUrl = post.image && post.image.startsWith('http')
+    ? post.image
+    : `https://www.unislate.com${post.image || '/assets/unislate-logo-orange.png'}`;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,19 +56,66 @@ function renderArticleHTML(post) {
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>${post.title} — Blog | Unislate</title>
   <meta name="description" content="${post.description}">
+  <link rel="canonical" href="${canonicalUrl}">
+  <meta name="robots" content="index,follow">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="${post.title} | Unislate">
   <meta property="og:description" content="${post.description}">
-  <meta property="og:image" content="${post.image}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:site_name" content="Unislate">
+  <meta property="og:image" content="${absoluteImageUrl}">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${post.title} | Unislate">
   <meta name="twitter:description" content="${post.description}">
-  <meta name="twitter:image" content="${post.image}">
+  <meta name="twitter:image" content="${absoluteImageUrl}">
+
+  <!-- JSON-LD: BlogPosting -->
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    image: absoluteImageUrl,
+    url: canonicalUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl
+    },
+    articleSection: post.category,
+    author: {
+      '@type': 'Organization',
+      name: 'Unislate'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'SAGOUS B.V.',
+      url: 'https://www.unislate.com/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.unislate.com/assets/logo.svg'
+      }
+    }
+  })}
+  </script>
+
+  <!-- JSON-LD: BreadcrumbList -->
+  <script type="application/ld+json">
+  ${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.unislate.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.unislate.com/blogs' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl }
+    ]
+  })}
+  </script>
 
   <!-- Fonts & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

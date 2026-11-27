@@ -16,4 +16,41 @@ Allow: /esyned.html
 Allow: /blogs/
 Disallow: /lagnora
 
+# Allow AI search and answer engine crawlers on public pages
+User-agent: GPTBot
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /lagnora
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /lagnora
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /lagnora
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /lagnora
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /lagnora
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /lagnora
+
 Sitemap: https://www.unislate.com/sitemap.xml
