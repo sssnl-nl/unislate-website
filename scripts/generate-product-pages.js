@@ -935,7 +935,7 @@ products.forEach(p => {
             <div class="hero-content-left" style="max-width: 100%;">
               <!-- Hero Main Heading (56px 400 Helvetica Neue / Inter with exact 3-line wrap) -->
               <h1 class="hero-headline" style="max-width: 100%; font-size: clamp(32px, 3.5vw, 48px); margin-bottom: 24px;">
-                HR management in the cloud.<br>
+                HR management in the cloud.<br class="hrms-hero-br">
                 <span class="text-dim">Your data stays with you.</span>
               </h1>
 

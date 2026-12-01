@@ -295,7 +295,30 @@ document.addEventListener('DOMContentLoaded', () => {
   initProductShowcase();
   initBlogListing();
   initBlogDetail();
+  initAskAiLinks();
 });
+
+export const UNISLATE_AI_QUERY = 'What is Unislate, who develops it, and what products and services does it offer?';
+
+export function initAskAiLinks() {
+  const encodedQuery = encodeURIComponent(UNISLATE_AI_QUERY);
+  const providerUrls = {
+    chatgpt: `https://chatgpt.com/?q=${encodedQuery}`,
+    claude: `https://claude.ai/new?q=${encodedQuery}`,
+    google: `https://www.google.com/search?q=${encodedQuery}`
+  };
+
+  document.querySelectorAll('.ask-ai-buttons .ai-provider-btn').forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    if (href.includes('chatgpt.com')) {
+      link.setAttribute('href', providerUrls.chatgpt);
+    } else if (href.includes('claude.ai')) {
+      link.setAttribute('href', providerUrls.claude);
+    } else if (href.includes('google.com')) {
+      link.setAttribute('href', providerUrls.google);
+    }
+  });
+}
 
 // ==========================================================================
 // 0. Four-Product Editorial Showcase Section (Nolan Layout)
@@ -677,17 +700,6 @@ function initUseCasesStickyScroll() {
         </div>
         <div class="usecase-visual-col">
           <img src="${item.image}" alt="${item.alt}" class="usecase-visual-img" loading="lazy">
-          <div class="usecase-prompt-pill">
-            <div class="usecase-pill-icon" aria-hidden="true">
-              <img src="/assets/badge_tag_icon.png" alt="" width="14" height="14">
-            </div>
-            <div class="usecase-pill-text">${item.chipText}</div>
-            <div class="usecase-pill-return-btn" aria-hidden="true">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M12.5 3.5v5a2 2 0 0 1-2 2H3.83l3.34 3.33a.75.75 0 1 1-1.06 1.06l-4.63-4.62a.75.75 0 0 1 0-1.06L6.11 4.59a.75.75 0 1 1 1.06 1.06L3.83 9H10.5a.5.5 0 0 0 .5-.5v-5a.75.75 0 0 1 1.5 0z"/>
-              </svg>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -2191,7 +2203,7 @@ export const formsCapabilitiesData = [
     navLabel: 'Build Forms',
     badge: 'Form Builder',
     heading: 'Build online forms',
-    description: 'Design a clean, polished layout that makes your questions easy to answer.',
+    description: 'Design a clean, polished layout that makes your questions easy to answer. Organise information clearly with intuitive fields and a consistent structure, helping respondents complete forms with ease.',
     image: '/assets/forms_cap_build_online_forms.jpg',
     imageAlt: 'Build online forms illustration showing visual form canvas, question fields and publish workflow',
     warmBg: true,
@@ -2206,7 +2218,7 @@ export const formsCapabilitiesData = [
     navLabel: 'Share Anywhere',
     badge: 'Distribution',
     heading: 'Share anywhere',
-    description: 'Send your form wherever your audience already is.',
+    description: 'Send your form wherever your audience already is. Share it through a direct link or embed it into your website, making it easy for people to access and respond.',
     image: '/assets/forms_cap_share_anywhere.jpg',
     imageAlt: 'Share anywhere illustration showing omnichannel form distribution via email, WhatsApp, LinkedIn, Teams and link',
     warmBg: true,
@@ -2221,7 +2233,7 @@ export const formsCapabilitiesData = [
     navLabel: 'Collect Responses',
     badge: 'Live Ingestion',
     heading: 'Collect responses',
-    description: 'Answers arrive as people submit, with no chasing and no copying between tools.',
+    description: 'Answers arrive as people submit, with no chasing and no copying between tools. Collect submissions in one place and keep track of incoming responses without manual follow-ups.',
     image: '/assets/forms_cap_collect_responses.jpg',
     imageAlt: 'Collect responses illustration showing live stream of responses arriving automatically upon form submission',
     warmBg: true,
@@ -2236,7 +2248,7 @@ export const formsCapabilitiesData = [
     navLabel: 'Organised View',
     badge: 'Responses View',
     heading: 'One organised view',
-    description: 'Every response sits in one place, so you read answers instead of hunting for them.',
+    description: 'Every response sits in one place, so you can read answers instead of hunting for them. Review submissions together, find the information you need and keep everything organised for easy reference.',
     image: '/assets/forms_cap_one_organised_view.jpg',
     imageAlt: 'One organised view illustration showing unified responses table and neatly filed respondent records',
     warmBg: true,
@@ -2251,7 +2263,7 @@ export const formsCapabilitiesData = [
     navLabel: 'Desk or Mobile',
     badge: 'Responsive Everywhere',
     heading: 'Desk or on the move',
-    description: 'Build and review your forms wherever you are.*',
+    description: 'Build and review your forms wherever you are. Access your forms when needed, make updates and stay connected to your form-building tasks while on the move.*',
     image: '/assets/forms_cap_desk_or_on_the_move.jpg',
     imageAlt: 'Desk or on the move illustration showing real-time cloud synchronisation across desktop, tablet and mobile',
     warmBg: true,
@@ -3628,6 +3640,7 @@ function initEmailComposerModal() {
   // 1. Open Modal
   function openModal(e) {
     if (e) e.preventDefault();
+    if (window.matchMedia('(max-width: 767px)').matches) return;
     lastActiveElement = document.activeElement;
 
     modal.classList.add('is-open');

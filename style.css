@@ -476,7 +476,7 @@ svg {
   width: 100%;
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0 var(--gutter-desktop);
+  padding: 0 var(--container-gutter, var(--gutter-desktop));
   position: relative;
   transition:
     max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -512,15 +512,9 @@ svg {
   padding: 0 clamp(24px, 4vw, 56px);
 }
 
-@media (max-width: 1024px) and (min-width: 861px) {
+@media (max-width: 1024px) {
   .home-page .site-nav.is-hero-expanded .container {
-    padding: 0 24px;
-  }
-}
-
-@media (max-width: 860px) {
-  .home-page .site-nav.is-hero-expanded .container {
-    padding: 0 var(--gutter-mobile);
+    padding: 0 var(--container-gutter, var(--gutter-tablet));
   }
 }
 
@@ -1080,8 +1074,8 @@ svg {
   border-radius: 2px;
   transform-origin: 50% 50%;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.25s ease;
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
   will-change: transform, opacity;
 }
 
@@ -1152,10 +1146,10 @@ svg {
   pointer-events: none;
   transform: translateY(-12px);
   transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 320ms ease,
-              background-color 0.25s ease,
-              border-color 0.25s ease;
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 320ms ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
   will-change: opacity, transform;
 }
 
@@ -1281,6 +1275,7 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .hamburger-line,
   .mobile-nav-drawer,
   .mobile-submenu,
@@ -1528,6 +1523,12 @@ svg {
   .hero-headline {
     font-size: 28px;
     line-height: 1.22;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hrms-hero-br {
+    display: none;
   }
 }
 
@@ -2854,12 +2855,12 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   .capability-carousel-card {
     width: 86vw;
     max-width: 380px;
-    height: 520px;
+    height: 470px;
   }
 
   .cap-card-preview-area {
-    height: 290px;
-    flex-basis: 290px;
+    height: 260px;
+    flex-basis: 260px;
     padding: 12px 14px;
   }
 
@@ -2875,9 +2876,9 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   }
 
   .cap-card-details {
-    height: 230px;
-    flex-basis: 230px;
-    padding: 28px 20px 24px 20px;
+    height: 210px;
+    flex-basis: 210px;
+    padding: 20px 20px 20px 20px;
   }
 
   .cap-card-description {
@@ -2889,7 +2890,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 @media (max-width: 640px) {
   .capability-carousel-card {
     width: calc(100vw - 48px);
-    height: 520px;
+    height: 470px;
   }
 }
 
@@ -5215,12 +5216,19 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
     min-height: 420px;
   }
 
+  .usecase-text-col {
+    padding-left: 8px;
+  }
+
   .use-cases-panels-container {
     min-height: 420px;
   }
 
   .usecase-visual-col {
-    height: 420px;
+    width: 90%;
+    height: 378px;
+    justify-self: center;
+    align-self: center;
   }
 
   .usecase-card-headline {
@@ -5315,7 +5323,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0;
+    padding: 0 0 0 8px;
   }
 
   .usecase-card-headline {
@@ -5336,8 +5344,9 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   }
 
   .usecase-visual-col {
-    height: 300px;
-    width: 100%;
+    height: 270px;
+    width: 90%;
+    margin: 0 auto;
   }
 
   .usecase-prompt-pill {
@@ -5354,7 +5363,9 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 
 @media (max-width: 480px) {
   .usecase-visual-col {
-    height: 250px;
+    height: 225px;
+    width: 90%;
+    margin: 0 auto;
   }
 }
 
@@ -6872,12 +6883,18 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 .card-expand-btn {
   width: 28px;
   height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  flex-grow: 0;
   border-radius: 6px;
   background: #fafafa;
   border: 1px solid rgba(0, 0, 0, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   color: rgba(14, 11, 10, 0.45);
   cursor: pointer;
   padding: 0;
@@ -6931,6 +6948,11 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 
   .testimonial-card:not(.active) .card-top-bar {
     margin-bottom: 0;
+  }
+
+  .testimonial-card:not(.active) .card-active-content {
+    width: 0;
+    flex: 0 0 0;
   }
 
   .testimonial-card.active {
@@ -7709,6 +7731,12 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   }
 }
 
+@media (max-width: 1024px) {
+  .faq-ask-trigger {
+    color: var(--color-brand-orange, #FF6600);
+  }
+}
+
 .faq-ask-trigger:focus,
 .faq-ask-trigger:focus-visible,
 .faq-ask-trigger:active {
@@ -7821,9 +7849,16 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 /* Responsive adjustments */
 @media (max-width: 1024px) {
 
-  .changelog-headline,
-  .faq-headline {
+  .changelog-headline {
     font-size: var(--font-h2-size-tablet);
+  }
+
+  .faq-headline {
+    font-family: var(--font-display, "Helvetica Neue", -apple-system, sans-serif);
+    font-size: clamp(38px, 5.2vw, 60px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
 
   .changelog-grid {
@@ -7876,8 +7911,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
     padding: 0;
   }
 
-  .changelog-headline,
-  .faq-headline {
+  .changelog-headline {
     font-size: var(--font-h2-size-mobile);
   }
 
@@ -10455,18 +10489,45 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
+  .contact-layout-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
   .contact-left-col {
+    display: contents;
+  }
+
+  .contact-header-wrap {
+    order: 1;
     padding: 36px 0 24px 0;
   }
 
-  .contact-testimonial-wrap {
-    padding: 14px 16px;
-    margin-top: 22px;
+  .contact-right-col {
+    order: 2;
+    padding: 8px 0 32px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
-  .contact-right-col {
-    padding: 24px 0 48px 0;
+  .contact-testimonial-wrap {
+    order: 3;
+    margin: 28px 0 40px 0;
+    max-width: 100%;
+  }
+
+  .contact-email-link {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+    pointer-events: none;
+    cursor: text;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-testimonial-wrap {
+    padding: 14px 16px;
   }
 }
 
@@ -11605,24 +11666,20 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 
 .hero-carousel-fade-left {
   left: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(255, 255, 255, 0.45) 30%,
-    rgba(255, 255, 255, 0.15) 65%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.45) 30%,
+      rgba(255, 255, 255, 0.15) 65%,
+      rgba(255, 255, 255, 0) 100%);
 }
 
 .hero-carousel-fade-right {
   right: 0;
-  background: linear-gradient(
-    270deg,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(255, 255, 255, 0.45) 30%,
-    rgba(255, 255, 255, 0.15) 65%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(270deg,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.45) 30%,
+      rgba(255, 255, 255, 0.15) 65%,
+      rgba(255, 255, 255, 0) 100%);
 }
 
 /* Full-Width Section Boundary White Fade (Softens Vertical Grid Boundary Lines) */
@@ -11634,13 +11691,11 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   margin-bottom: calc(-1 * clamp(72px, 10vh, 120px));
   z-index: 15;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.92) 32%,
-    rgba(255, 255, 255, 0.55) 68%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(180deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.92) 32%,
+      rgba(255, 255, 255, 0.55) 68%,
+      rgba(255, 255, 255, 0) 100%);
 }
 
 /* Viewport with Delicate CSS Alpha Mask Feathering */
@@ -11652,28 +11707,24 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   padding-bottom: 24px;
   margin-top: -12px;
   margin-bottom: -24px;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 0.8%,
-    rgba(0, 0, 0, 0.85) 1.8%,
-    black 3%,
-    black 97%,
-    rgba(0, 0, 0, 0.85) 98.2%,
-    rgba(0, 0, 0, 0.5) 99.2%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 0.8%,
-    rgba(0, 0, 0, 0.85) 1.8%,
-    black 3%,
-    black 97%,
-    rgba(0, 0, 0, 0.85) 98.2%,
-    rgba(0, 0, 0, 0.5) 99.2%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 0.8%,
+      rgba(0, 0, 0, 0.85) 1.8%,
+      black 3%,
+      black 97%,
+      rgba(0, 0, 0, 0.85) 98.2%,
+      rgba(0, 0, 0, 0.5) 99.2%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 0.8%,
+      rgba(0, 0, 0, 0.85) 1.8%,
+      black 3%,
+      black 97%,
+      rgba(0, 0, 0, 0.85) 98.2%,
+      rgba(0, 0, 0, 0.5) 99.2%,
+      transparent 100%);
 }
 
 /* Continuous Infinite Scrolling Track */
@@ -11694,6 +11745,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -11745,6 +11797,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(280px, 23vw, 350px);
   border-radius: clamp(20px, 2vw, 28px);
 }
+
 .shape-rect .shape-card-media {
   object-position: center;
 }
@@ -11755,6 +11808,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(320px, 27vw, 410px);
   border-radius: 999px 999px clamp(18px, 1.8vw, 24px) clamp(18px, 1.8vw, 24px);
 }
+
 .shape-arch-tall .shape-card-media {
   object-position: center 66%;
   padding-top: clamp(22px, 2.5vw, 36px);
@@ -11766,6 +11820,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(290px, 24vw, 365px);
   border-radius: clamp(34px, 3.2vw, 44px);
 }
+
 .shape-squircle .shape-card-media {
   object-position: center;
 }
@@ -11776,6 +11831,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(330px, 28vw, 420px);
   border-radius: 999px 999px clamp(18px, 1.8vw, 24px) clamp(18px, 1.8vw, 24px);
 }
+
 .shape-arch-dome .shape-card-media {
   object-position: center 68%;
   padding-top: clamp(24px, 2.8vw, 40px);
@@ -11787,6 +11843,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(280px, 23vw, 350px);
   border-radius: clamp(48px, 4.5vw, 64px) clamp(18px, 1.6vw, 24px) clamp(20px, 1.8vw, 28px) clamp(20px, 1.8vw, 28px);
 }
+
 .shape-asymmetric .shape-card-media {
   object-position: center;
 }
@@ -11797,6 +11854,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(310px, 26vw, 395px);
   border-radius: 999px 999px clamp(18px, 1.8vw, 24px) clamp(18px, 1.8vw, 24px);
 }
+
 .shape-arch-medium .shape-card-media {
   object-position: center 64%;
   padding-top: clamp(20px, 2.4vw, 34px);
@@ -11808,6 +11866,7 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   height: clamp(285px, 24vw, 360px);
   border-radius: clamp(20px, 2vw, 28px);
 }
+
 .shape-wide-rect .shape-card-media {
   object-position: center;
 }
@@ -12031,24 +12090,20 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   max-width: 1320px;
   pointer-events: none;
   z-index: 18;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 25px,
-    black 90px,
-    black calc(100% - 90px),
-    rgba(0, 0, 0, 0.25) calc(100% - 25px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 25px,
-    black 90px,
-    black calc(100% - 90px),
-    rgba(0, 0, 0, 0.25) calc(100% - 25px),
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.25) 25px,
+      black 90px,
+      black calc(100% - 90px),
+      rgba(0, 0, 0, 0.25) calc(100% - 25px),
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.25) 25px,
+      black 90px,
+      black calc(100% - 90px),
+      rgba(0, 0, 0, 0.25) calc(100% - 25px),
+      transparent 100%);
 }
 
 /* Ambient White Fades Above & Below the Texts */
@@ -12086,24 +12141,20 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
   pointer-events: none;
   overflow: hidden;
   z-index: 1;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 25px,
-    black 90px,
-    black calc(100% - 90px),
-    rgba(0, 0, 0, 0.25) calc(100% - 25px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.25) 25px,
-    black 90px,
-    black calc(100% - 90px),
-    rgba(0, 0, 0, 0.25) calc(100% - 25px),
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.25) 25px,
+      black 90px,
+      black calc(100% - 90px),
+      rgba(0, 0, 0, 0.25) calc(100% - 25px),
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.25) 25px,
+      black 90px,
+      black calc(100% - 90px),
+      rgba(0, 0, 0, 0.25) calc(100% - 25px),
+      transparent 100%);
   /* Strictly behind text (z-index: 12) and frame lines (z-index: 10) */
 }
 
@@ -12254,25 +12305,42 @@ body[data-page="forms"] .cap-card-img-wrap.warm-bg {
 
 /* Tablet Layout Scaling */
 @media (max-width: 1024px) {
+  .story-scroll-section {
+    height: auto;
+  }
+
+  .story-scroll-sticky {
+    position: relative;
+    height: auto;
+    padding: clamp(56px, 7vw, 80px) 0;
+  }
+
+  .story-fade-top,
+  .story-fade-bottom {
+    height: clamp(28px, 4vw, 48px);
+  }
+
   .story-beat {
     font-size: clamp(26px, 3.38vw, 40px);
     margin-bottom: clamp(16px, 2vh, 24px);
   }
 }
 
-/* Mobile Layout: Natural text wrapping & adjusted scroll height */
+/* Mobile Layout: Natural text wrapping & content-driven height */
 @media (max-width: 768px) {
   .story-scroll-section {
-    height: 180vh;
+    height: auto;
   }
 
   .story-scroll-sticky {
-    padding-top: 0;
+    position: relative;
+    height: auto;
+    padding: clamp(44px, 8vw, 60px) 0;
   }
 
   .story-fade-top,
   .story-fade-bottom {
-    height: clamp(60px, 12vh, 100px);
+    height: clamp(20px, 4vw, 32px);
   }
 
   .story-scroll-viewport {
@@ -12546,6 +12614,18 @@ body.blog-detail-page .blog-main {
 .blog-grid-section {
   width: 100%;
   padding-bottom: clamp(60px, 8vh, 100px);
+}
+
+@media (max-width: 1024px) {
+  .blog-grid-section {
+    padding-bottom: clamp(32px, 4vh, 44px);
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-grid-section {
+    padding-bottom: clamp(24px, 3.5vh, 32px);
+  }
 }
 
 .blog-grid-container {
@@ -13060,6 +13140,36 @@ body.blog-detail-page .faq-section {
   display: block;
 }
 
+@media (max-width: 1024px) {
+  .related-posts-all-link {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    gap: 6px;
+    padding: 6px 0;
+  }
+
+  .related-posts-arrow {
+    width: 12px;
+    height: 12px;
+  }
+
+  .related-posts-section .blog-grid {
+    gap: 16px;
+  }
+
+  .related-posts-section .blog-grid .blog-card-item {
+    border: 1px solid var(--border-subtle, #e6e5e5);
+    border-radius: var(--radius-lg, 12px);
+    background-color: var(--color-surface-nested, #f5f5f5);
+    overflow: hidden;
+  }
+
+  .related-posts-section .blog-card {
+    background-color: var(--color-surface-nested, #f5f5f5);
+    border-radius: var(--radius-lg, 12px);
+  }
+}
+
 /* ==========================================================================
    6. Responsive Layout Breakpoints
    ========================================================================== */
@@ -13112,13 +13222,17 @@ body.blog-detail-page .faq-section {
     box-sizing: border-box;
   }
 
+  .article-title-inner {
+    padding: 0 32px;
+  }
+
   .article-sidebar {
     width: 280px;
     min-width: 250px;
     flex: 0 0 280px;
     border-left: 1px solid var(--border-subtle, #e6e5e5);
     border-top: none;
-    padding: clamp(36px, 5vh, 56px) 0 clamp(48px, 6vh, 72px) clamp(24px, 3vw, 32px);
+    padding: clamp(36px, 5vh, 56px) clamp(24px, 3vw, 32px) clamp(48px, 6vh, 72px) clamp(24px, 3vw, 32px);
     box-sizing: border-box;
   }
 
@@ -13131,8 +13245,7 @@ body.blog-detail-page .faq-section {
   }
 
   .article-share-group {
-    grid-column: auto;
-    margin-top: 0;
+    display: none;
   }
 }
 
@@ -13162,6 +13275,12 @@ body.blog-detail-page .faq-section {
     flex-wrap: nowrap;
     padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .blog-category-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .blog-toolbar-divider {
@@ -13208,7 +13327,7 @@ body.blog-detail-page .faq-section {
     flex: none;
     border-left: none;
     border-top: 1px solid var(--border-subtle, #e6e5e5);
-    padding: 36px 0 clamp(40px, 6vh, 60px) 0;
+    padding: 36px 16px clamp(40px, 6vh, 60px) 16px;
   }
 
   .article-sidebar-sticky {
@@ -13219,8 +13338,7 @@ body.blog-detail-page .faq-section {
   }
 
   .article-share-group {
-    grid-column: 1 / -1;
-    margin-top: 4px;
+    display: none;
   }
 
   .article-title-section {
@@ -13229,7 +13347,7 @@ body.blog-detail-page .faq-section {
 
   .article-title-inner {
     gap: 18px;
-    padding-left: 16px;
+    padding: 0 16px;
   }
 
   .article-featured-banner {
@@ -13253,8 +13371,9 @@ body.blog-detail-page .faq-section {
   left: 0;
   right: 0;
   bottom: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   z-index: 9999999;
   background-color: #000000;
   color: #FFFFFF;
@@ -13276,6 +13395,7 @@ body.blog-detail-page .faq-section {
   width: 100%;
   height: 100%;
   padding: clamp(28px, 4.5vw, 60px);
+  padding-bottom: calc(clamp(28px, 4.5vw, 60px) + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -13378,7 +13498,7 @@ body.blog-detail-page .faq-section {
 
 @media (max-width: 640px) {
   .anim-loader-container {
-    padding: 24px 20px;
+    padding: 24px 20px calc(clamp(44px, 10dvh, 72px) + env(safe-area-inset-bottom, 0px));
   }
 
   .anim-loader-bar-track {
@@ -13783,7 +13903,7 @@ html[data-loader-skip="1"] .anim-loader-overlay {
 }
 
 /* Ensure scenarios matches the canonical container alignment when rendered directly */
-.scenarios-section > .scenarios-inner {
+.scenarios-section>.scenarios-inner {
   width: 100%;
   max-width: var(--container-max-width);
   margin: 0 auto;
@@ -13889,14 +14009,17 @@ html[data-loader-skip="1"] .anim-loader-overlay {
   .privacy-trust-badges-grid {
     grid-template-columns: 1fr;
   }
+
   .privacy-trust-badge-card:not(:last-child) {
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
+
   .privacy-trust-app-block {
     grid-template-columns: 1fr;
     padding: 32px 24px;
   }
+
   .scenarios-grid {
     grid-template-columns: 1fr;
   }
@@ -14026,14 +14149,12 @@ html[data-loader-skip="1"] .anim-loader-overlay {
   left: 0;
   width: 100%;
   height: 20%;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.15) 25%,
-    rgba(255, 255, 255, 0.5) 55%,
-    rgba(255, 255, 255, 0.88) 82%,
-    #ffffff 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.15) 25%,
+      rgba(255, 255, 255, 0.5) 55%,
+      rgba(255, 255, 255, 0.88) 82%,
+      #ffffff 100%);
   pointer-events: none;
 }
 
@@ -14072,7 +14193,8 @@ html[data-loader-skip="1"] .anim-loader-overlay {
    ========================================================================== */
 .vault-mockup-section {
   position: relative;
-  z-index: 31; /* Sits above .global-frame-system (z-index: 30) to remove left and right grid lines for this section alone */
+  z-index: 31;
+  /* Sits above .global-frame-system (z-index: 30) to remove left and right grid lines for this section alone */
   width: 100%;
   min-height: clamp(1060px, 110vh, 1280px);
   background-color: #0A0A0A;
@@ -14203,24 +14325,20 @@ html[data-loader-skip="1"] .anim-loader-overlay {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 2%,
-    black 6%,
-    black 94%,
-    rgba(0, 0, 0, 0.5) 98%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 2%,
-    black 6%,
-    black 94%,
-    rgba(0, 0, 0, 0.5) 98%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 2%,
+      black 6%,
+      black 94%,
+      rgba(0, 0, 0, 0.5) 98%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 2%,
+      black 6%,
+      black 94%,
+      rgba(0, 0, 0, 0.5) 98%,
+      transparent 100%);
 }
 
 .vault-slider-row {
@@ -14249,6 +14367,7 @@ html[data-loader-skip="1"] .anim-loader-overlay {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-1360px, 0, 0);
   }
@@ -14258,6 +14377,7 @@ html[data-loader-skip="1"] .anim-loader-overlay {
   0% {
     transform: translate3d(-1360px, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
@@ -14642,6 +14762,7 @@ html[data-loader-skip="1"] .anim-loader-overlay {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .vault-track-left,
   .vault-track-right {
     animation-play-state: paused;
@@ -14654,6 +14775,7 @@ html[data-loader-skip="1"] .anim-loader-overlay {
    Mobile View Only: max-width 768px
    ========================================================================== */
 @media (max-width: 768px) {
+
   /* Standardise eyebrow capsule bottom margin across all mobile sections */
   .metallic-pill,
   .hero-pill-badge,
@@ -14710,18 +14832,18 @@ html[data-loader-skip="1"] .anim-loader-overlay {
   }
 
   /* Direct sibling selector fallback for any heading following an eyebrow pill */
-  .metallic-pill + h1,
-  .metallic-pill + h2,
-  .metallic-pill + h3,
-  .badge-tag + h1,
-  .badge-tag + h2,
-  .badge-tag + h3,
-  .section-tag + h1,
-  .section-tag + h2,
-  .section-tag + h3,
-  .hero-pill-badge + h1,
-  .about-hero-pill + h1,
-  .blog-hero-pill + h1 {
+  .metallic-pill+h1,
+  .metallic-pill+h2,
+  .metallic-pill+h3,
+  .badge-tag+h1,
+  .badge-tag+h2,
+  .badge-tag+h3,
+  .section-tag+h1,
+  .section-tag+h2,
+  .section-tag+h3,
+  .hero-pill-badge+h1,
+  .about-hero-pill+h1,
+  .blog-hero-pill+h1 {
     margin-top: 0 !important;
   }
 }

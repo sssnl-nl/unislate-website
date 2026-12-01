@@ -83,12 +83,20 @@ export function initStorytellingScroll() {
     const rect = section.getBoundingClientRect();
     const totalScroll = rect.height - window.innerHeight;
 
-    if (totalScroll <= 0) return;
-
-    // Progress ranges from 0 (section top hits viewport top)
-    // to 1 (section finishes its 300vh scroll and unpins)
-    let progress = -rect.top / totalScroll;
-    progress = Math.max(0, Math.min(1, progress));
+    let progress;
+    if (totalScroll <= 0) {
+      // Content-driven height (mobile/tablet): reveal smoothly as section scrolls through viewport
+      const startY = window.innerHeight * 0.85;
+      const endY = window.innerHeight * 0.25;
+      const span = startY - endY + rect.height * 0.35;
+      progress = span > 0 ? (startY - rect.top) / span : 1;
+      progress = Math.max(0, Math.min(1, progress));
+    } else {
+      // Progress ranges from 0 (section top hits viewport top)
+      // to 1 (section finishes its scroll and unpins)
+      progress = -rect.top / totalScroll;
+      progress = Math.max(0, Math.min(1, progress));
+    }
 
     // Update each word efficiently without layout thrashing
     for (let i = 0; i < cachedWordItems.length; i++) {
